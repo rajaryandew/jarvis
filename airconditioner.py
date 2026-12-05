@@ -28,18 +28,26 @@ def createbody(capability: str, command: str, arguments: str = ""):
     }
 
 
-def airconditioneraction(response: str):
-    action = response.split(" ")[1]
+def airconditioneraction(action: str, value: str = None):
     if action == "turn_on":
         speak_async("Turning on the AC")
-        subprocess.run(["smartthings","devices:commands", ac_id, 'switch:on'])
+        subprocess.run(["smartthings", "devices:commands", ac_id, "switch:on"])
+        return {"ok": True, "message": "Turned on the AC"}
     elif action == "turn_off":
         speak_async("Turning off the AC")
         subprocess.run(["smartthings", "devices:commands", ac_id, "switch:off"])
-    elif action.startswith("setTemp"):
-        temp = action.split("_")[1]
-        if (int(temp) < 16) or (int(temp) > 30):
+        return {"ok": True, "message": "Turned off the AC"}
+    elif action.startswith("set_temp"):
+        if (int(value) < 16) or (int(value) > 30):
             speak("Invalid temperature provided")
             return
-        subprocess.run(["smartthings",'devices:commands', ac_id, f"thermostatCoolingSetpoint:setCoolingSetpoint({int(temp)})"])
-        speak(f"Setting the temperature to {temp}")
+        subprocess.run(
+            [
+                "smartthings",
+                "devices:commands",
+                ac_id,
+                f"thermostatCoolingSetpoint:setCoolingSetpoint({int(value)})",
+            ]
+        )
+        speak_async(f"Setting the temperature to {value}")
+        return {"ok": True, "message": f"Set the temperature to {value}"}

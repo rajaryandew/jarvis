@@ -3,14 +3,15 @@ import os
 os.environ["PYGAME_HIDE_SUPPORT_PROMPT"] = "1"
 
 from dotenv import load_dotenv
+
 load_dotenv()
 
 import subprocess
 import speech_recognition as sr
 import time
-import webbrowser
+
 from airconditioner import airconditioneraction
-from ai import *
+from ai import ask_ai
 from speak import *
 
 r = sr.Recognizer()
@@ -43,26 +44,23 @@ def createdir(response):
         speak("It looks like the folder already exists!")
 
 
-def openwebsite(response):
-    url = response.split(" ")[1]
-    website = response.partition(url)[2]
-    speak(f"Opening {website}")
-    webbrowser.open(url)
-
-
 def generateSpeech(data: str):
     response: str = ask_ai(data)
-    try:
-        if response.startswith("WEB_ACTION"):
-            openwebsite(response)
-        elif response.startswith("MKDIR"):
-            createdir(response)
-        elif response.startswith("AC_ACTION"):
-            airconditioneraction(response)
-        else:
-            speak(response)
-    except:
-        speak("Sorry, unable to do the task, try again later!")
+    if not response:
+        return
+    print(response)
+    speak(response)
+    # try:
+    #     if response.startswith("WEB_ACTION"):
+    #         openwebsite(response)
+    #     elif response.startswith("MKDIR"):
+    #         createdir(response)
+    #     elif response.startswith("AC_ACTION"):
+    #         airconditioneraction(response)
+    #     else:
+    #         speak(response)
+    # except:
+    #     speak("Sorry, unable to do the task, try again later!")
 
 
 def callback(r, audio):
@@ -71,7 +69,7 @@ def callback(r, audio):
         print("processing...")
 
         if "exit" in data:
-            speak("Exitting")
+            speak("Exiting")
             os._exit(0)
         elif "open vim" in data:
             openvim()
