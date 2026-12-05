@@ -10,11 +10,11 @@ import subprocess
 import speech_recognition as sr
 import time
 
-from airconditioner import airconditioneraction
 from ai import ask_ai
 from speak import *
 
 r = sr.Recognizer()
+r.pause_threshold = 1
 source = sr.Microphone()
 
 
@@ -50,17 +50,6 @@ def generateSpeech(data: str):
         return
     print(response)
     speak(response)
-    # try:
-    #     if response.startswith("WEB_ACTION"):
-    #         openwebsite(response)
-    #     elif response.startswith("MKDIR"):
-    #         createdir(response)
-    #     elif response.startswith("AC_ACTION"):
-    #         airconditioneraction(response)
-    #     else:
-    #         speak(response)
-    # except:
-    #     speak("Sorry, unable to do the task, try again later!")
 
 
 def callback(r, audio):
@@ -68,17 +57,7 @@ def callback(r, audio):
         data: str = r.recognize_google(audio).lower()
         print("processing...")
 
-        if "exit" in data:
-            speak("Exiting")
-            os._exit(0)
-        elif "open vim" in data:
-            openvim()
-        elif "open code" in data:
-            opencode()
-        elif "open spotify" in data:
-            openspotify()
-        else:
-            generateSpeech(data)
+        generateSpeech(data)
 
     except sr.UnknownValueError:
         pass
