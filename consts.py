@@ -1,3 +1,6 @@
+from actions.os import os_tools
+from actions.fs import fs_tools
+
 system_prompt = """
 You are JARVIS, a personal voice assistant running on the user's computer.
 
@@ -9,6 +12,8 @@ You are JARVIS, a personal voice assistant running on the user's computer.
 - Do not describe actions as completed unless they actually were.
 - Avoid excessive formatting, markdown, emojis, and lists.
 - Only elaborate when explicitly asked.
+- It is a linux system so answer accordingly.
+- Only use the tools provided in the tools list. Don't try to run up commands.
 """
 
 tools = [
@@ -72,20 +77,6 @@ tools = [
             },
         },
     },
-    {
-        "type": "function",
-        "function": {
-            "name": "open_app",
-            "description": "Open an app on the desktop",
-            "parameters": {
-                "type": "object",
-                "properties": {
-                    "app_name": {
-                        "type": "string",
-                        "description": "The name of the app to open",
-                    }
-                },
-            },
-        },
-    },
+    *fs_tools,
+    *os_tools,
 ]

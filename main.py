@@ -6,7 +6,6 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-import subprocess
 import speech_recognition as sr
 import time
 
@@ -16,32 +15,6 @@ from speak import *
 r = sr.Recognizer()
 r.pause_threshold = 1
 source = sr.Microphone()
-
-
-def openspotify():
-    subprocess.run("com.spotify.Client")
-    speak_async("Opening spotify")
-
-
-def openvim():
-    subprocess.run("nvim")
-    speak_async("Opening vim")
-
-
-def opencode():
-    subprocess.run("code")
-    speak_async("Opening VS Code")
-
-
-def createdir(response):
-    try:
-        folder_name = response.split(" ")[1]
-        print(folder_name)
-        os.makedirs(f"/home/raj/Documents/{folder_name}")
-        speak("Created the folder successfully")
-    except Exception as e:
-        print(e)
-        speak("It looks like the folder already exists!")
 
 
 def generateSpeech(data: str):

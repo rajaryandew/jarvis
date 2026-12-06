@@ -32,3 +32,23 @@ def open_app(app_name: str):
             app["app"].launch([], None)
             return {"ok": True, "message": f"{app_name} was successfully opened"}
     return {"ok": False, "message": "App was not available"}
+
+
+os_tools = [
+    {
+        "type": "function",
+        "function": {
+            "name": "open_app",
+            "description": "Open an app on the desktop",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "app_name": {
+                        "type": "string",
+                        "description": "The name of the app to open",
+                    }
+                },
+            },
+        },
+    },
+]
