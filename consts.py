@@ -1,5 +1,6 @@
 from actions.os import os_tools
 from actions.fs import fs_tools
+from actions.app import app_tools
 
 system_prompt = """
 You are JARVIS, a personal voice assistant running on the user's computer.
@@ -41,23 +42,6 @@ tools = [
     {
         "type": "function",
         "function": {
-            "name": "create_directory",
-            "description": "Create a directory in the user's Documents folder",
-            "parameters": {
-                "type": "object",
-                "properties": {
-                    "folder_name": {
-                        "type": "string",
-                        "description": "The name of the folder to create",
-                    }
-                },
-                "required": ["folder_name"],
-            },
-        },
-    },
-    {
-        "type": "function",
-        "function": {
             "name": "air_conditioner_action",
             "description": "Control the air conditioner",
             "parameters": {
@@ -79,4 +63,5 @@ tools = [
     },
     *fs_tools,
     *os_tools,
+    *app_tools,
 ]

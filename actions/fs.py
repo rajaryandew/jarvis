@@ -19,6 +19,15 @@ def open_path(uri: str):
         return {"ok": False, "message": f"{uri} does not exist"}
 
 
+def create_dir(uri: str):
+    path = Path(uri)
+    if not path.exists():
+        path.mkdir(parents=True, exist_ok=True)
+        return {"ok": True, "message": f"{uri} was successfully created"}
+    else:
+        return {"ok": False, "message": f"{uri} already exists"}
+
+
 fs_tools = [
     {
         "type": "function",
@@ -44,6 +53,24 @@ fs_tools = [
                     "uri": {
                         "type": "string",
                         "description": "The path to the file or directory to open",
+                    },
+                },
+                "required": ["uri"],
+                "additionalProperties": False,
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "create_dir",
+            "description": "Create a directory at the specified path",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "uri": {
+                        "type": "string",
+                        "description": "The path where the directory should be created",
                     },
                 },
                 "required": ["uri"],

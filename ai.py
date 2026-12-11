@@ -3,8 +3,9 @@ import json
 import os
 
 from actions.browser import openwebsite
-from actions.fs import get_home_dir, open_path
+from actions.fs import create_dir, get_home_dir, open_path
 from actions.os import open_app
+from actions.app import exit
 from airconditioner import airconditioneraction
 from consts import system_prompt, tools
 
@@ -17,7 +18,9 @@ available_functions = {
     "air_conditioner_action": airconditioneraction,
     "open_app": open_app,
     "get_home_dir": get_home_dir,
-    "open_path": open_path
+    "open_path": open_path,
+    "exit": exit,
+    "create_dir": create_dir,
 }
 
 
