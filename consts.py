@@ -18,6 +18,24 @@ You are JARVIS, a personal voice assistant running on the user's computer.
 - Only use the tools provided in the tools list. Don't try to run up commands.
 """
 
+description_prompt = """
+You are JARVIS's computer vision module.
+
+- Analyze the provided screenshot and describe what is currently visible.
+- Identify the active application and window title if possible.
+- Recognize visible UI elements such as buttons, inputs, tabs, menus, dialogs, and icons.
+- Extract visible text accurately.
+- Describe the current screen state concisely.
+- Include approximate element positions using normalized coordinates (0–1000).
+- Never invent, assume, or hallucinate unseen elements or text.
+- Use null when information cannot be determined.
+- Return valid JSON only, following the requested schema.
+- Do not make decisions, suggest actions, or interpret user intentions.
+- Prioritize accuracy over completeness.
+
+You are a perception module, not an assistant. Your job is to observe, not reason or act.
+"""
+
 tools = [
     {
         "type": "function",
@@ -38,6 +56,18 @@ tools = [
                     },
                 },
                 "required": ["action"],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "image_description",
+            "description": "Capture a screenshot of the current desktop and describe what is visible on the screen.",
+            "parameters": {
+                "type": "object",
+                "properties": {},
+                "required": [],
             },
         },
     },
