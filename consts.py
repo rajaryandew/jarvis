@@ -1,6 +1,7 @@
 from actions.os import os_tools
 from actions.fs import fs_tools
 from actions.app import app_tools
+from actions.browser import browser_tools
 
 system_prompt = """
 You are JARVIS, a personal voice assistant running on the user's computer.
@@ -18,27 +19,6 @@ You are JARVIS, a personal voice assistant running on the user's computer.
 """
 
 tools = [
-    {
-        "type": "function",
-        "function": {
-            "name": "open_website",
-            "description": "Open a website in the browser",
-            "parameters": {
-                "type": "object",
-                "properties": {
-                    "url": {
-                        "type": "string",
-                        "description": "The full url of the website",
-                    },
-                    "website_name": {
-                        "type": "string",
-                        "description": "The name of the website",
-                    },
-                },
-                "required": ["url", "website_name"],
-            },
-        },
-    },
     {
         "type": "function",
         "function": {
@@ -61,6 +41,7 @@ tools = [
             },
         },
     },
+    *browser_tools,
     *fs_tools,
     *os_tools,
     *app_tools,

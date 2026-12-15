@@ -1,10 +1,8 @@
 import os
-import sys
 
 
 def exit():
     os._exit(1)
-    
 
 
 app_tools = [
@@ -20,3 +18,7 @@ app_tools = [
         },
     }
 ]
+
+available_app_tools = {
+    "exit": exit,
+}

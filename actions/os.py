@@ -52,3 +52,7 @@ os_tools = [
         },
     },
 ]
+
+available_os_tools = {
+    "open_app": open_app,
+}

@@ -2,10 +2,10 @@ from groq import Groq
 import json
 import os
 
-from actions.browser import openwebsite
-from actions.fs import create_dir, get_home_dir, open_path
-from actions.os import open_app
-from actions.app import exit
+from actions.browser import available_browser_tools
+from actions.fs import available_fs_tools
+from actions.os import available_os_tools
+from actions.app import available_app_tools
 from airconditioner import airconditioneraction
 from consts import system_prompt, tools
 
@@ -14,13 +14,11 @@ client = Groq(api_key=GROQ_API_KEY)
 
 
 available_functions = {
-    "open_website": openwebsite,
+    **available_browser_tools,
     "air_conditioner_action": airconditioneraction,
-    "open_app": open_app,
-    "get_home_dir": get_home_dir,
-    "open_path": open_path,
-    "exit": exit,
-    "create_dir": create_dir,
+    **available_os_tools,
+    **available_app_tools,
+    **available_fs_tools,
 }
 
 

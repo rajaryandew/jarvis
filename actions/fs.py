@@ -79,3 +79,9 @@ fs_tools = [
         },
     },
 ]
+
+available_fs_tools = {
+    "create_dir": create_dir,
+    "get_home_dir": get_home_dir,
+    "open_path": open_path,
+}
